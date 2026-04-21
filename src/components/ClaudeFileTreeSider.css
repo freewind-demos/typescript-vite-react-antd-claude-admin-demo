@@ -1,0 +1,128 @@
+/* 文件树：节点标题一律单行，超出由外层 .claude-fs-tree-scroll 横向滚动 */
+/* 纵向滚动由外层 .app-sider-scroll 承担，避免嵌套双滚动条；此处保留横向宽树滚动 */
+.claude-fs-tree-scroll {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.claude-fs-tree-inner .ant-tree-title,
+.claude-fs-tree-inner .ant-tree-node-content-wrapper {
+  white-space: nowrap;
+}
+
+/* 让标题区占满本行剩余宽度；操作按钮组贴节点内容区最右侧 */
+.claude-fs-tree-inner .ant-tree-title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.claude-fs-tree-inner .ant-tree-indent-unit {
+  flex-shrink: 0;
+}
+
+.claude-fs-tree-inner .ant-tree-switcher {
+  flex-shrink: 0;
+}
+
+/* blockNode：整行随标题变宽，便于外层出现横向滚动条 */
+.claude-fs-tree-inner.ant-tree-block-node .ant-tree-treenode {
+  width: max-content;
+  min-width: 100%;
+}
+
+.claude-fs-tree-inner.ant-tree-block-node .ant-tree-node-content-wrapper {
+  width: max-content;
+  max-width: none;
+}
+
+/* 左侧工作区树：应用可识别路径（单色） vs 普通条目 */
+.ws-tree-node {
+  display: inline;
+}
+
+/* 未单独标注的条目：默认字色，与下方「已支持」区分 */
+.ws-tree-node--plain {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* 应用已支持路径：统一一种强调色（不在文件名前拼接星标等字符） */
+.ws-tree-node--handled {
+  color: #096dd9;
+  font-weight: normal;
+}
+
+.claude-fs-tree-inner .ant-tree-node-selected .ws-tree-node--handled,
+.claude-fs-tree-inner .ant-tree-node-selected .ws-tree-node--plain {
+  color: inherit;
+}
+
+.ws-tree-title-row {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  gap: 4px;
+}
+
+.ws-tree-title-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-tree-actions {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ws-tree-add-btn.ant-btn,
+.ws-tree-delete-btn.ant-btn {
+  flex: 0 0 auto;
+  padding: 0 !important;
+  min-width: 26px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * 精细指针 + 支持 hover：默认隐藏操作钮，悬停该行或焦点在按钮上时显示。
+ * 触屏等 coarse / no-hover 环境不套此规则，按钮始终可见。
+ */
+@media (hover: hover) and (pointer: fine) {
+  .claude-fs-tree-inner .ant-tree-treenode .ws-tree-actions .ant-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+
+  .claude-fs-tree-inner .ant-tree-treenode:hover .ws-tree-actions .ant-btn,
+  .claude-fs-tree-inner .ant-tree-treenode:focus-within .ws-tree-actions .ant-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.ws-tree-add-btn.ant-btn:not(:disabled):hover {
+  color: #1677ff;
+}
+
+.ws-tree-add-btn.ant-btn:disabled {
+  color: rgba(0, 0, 0, 0.2);
+}
+
+.ws-tree-delete-btn.ant-btn:not(:disabled):hover {
+  color: #cf1322;
+}

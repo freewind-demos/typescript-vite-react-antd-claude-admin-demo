@@ -1,0 +1,88 @@
+/* 整页高度锁在视口内，避免左侧树把页面撑高导致右侧与窗口双重滚动 */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+#root {
+  min-height: 100%;
+  height: 100%;
+}
+
+/* 顶栏高度，供侧栏 max-height 与 calc 对齐 */
+:root {
+  --app-header-h: 36px;
+}
+
+/*
+ * 左侧文件树：antd Sider 内部默认不把高度传给子节点，导致 overflow:auto 无界、无法纵向滚动。
+ * 强制 Sider 与 .ant-layout-sider-children 形成 flex 列且 min-height:0，子级才能出现滚动条。
+ */
+.app-root-layout .app-main-row > .ant-layout-sider.app-file-sider {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+.app-root-layout .app-main-row > .ant-layout-sider.app-file-sider > .ant-layout-sider-children {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* 侧栏内实际滚动层：视口高度减顶栏，避免 antd 未传高度时 overflow 无界 */
+.app-sider-scroll {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - var(--app-header-h)) !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 文件编辑区 Tabs：导航固定，内容区吃满剩余高度并在 Tab 内滚动 */
+.app-workspace-tabs.ant-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-workspace-tabs .ant-tabs-nav {
+  flex-shrink: 0;
+}
+
+.app-workspace-tabs .ant-tabs-content-holder {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.app-workspace-tabs .ant-tabs-content {
+  height: 100%;
+}
+
+.app-workspace-tabs .ant-tabs-tabpane {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 各 Tab 内容根节点：在 App 内用此 class 包一层，便于编辑器 flex 撑满 */
+.app-tab-pane-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  gap: 12px;
+}

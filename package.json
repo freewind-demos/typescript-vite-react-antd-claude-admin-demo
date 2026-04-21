@@ -1,0 +1,28 @@
+{
+  "name": "typescript-vite-react-antd-claude-admin-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "dev:client": "vite --host --open",
+    "dev:server": "tsx server/main.ts",
+    "build": "tsc && tsc -p tsconfig.server.json && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "antd": "^6.3.5",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "tsx": "^4.20.3",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.1"
+  }
+}
