@@ -333,7 +333,7 @@ export function SettingsVisualEditor({
         type="error"
         showIcon
         message="JSON 无法解析"
-        description="请切到「原始 JSON（备用）」修正语法错误，或从「工作台」重新加载文件。"
+        description="请切到「文件」页修正语法错误，或从「工具箱」重新加载文件。"
       />
     )
   }

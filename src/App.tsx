@@ -1419,7 +1419,7 @@ export function App() {
                   ? [
                       {
                         key: 'guide',
-                        label: 'Guide',
+                        label: '说明',
                         children: (
                           <div className="app-tab-pane-body" style={{ overflow: 'auto' }}>
                             <HandledPathGuidePanel
@@ -1495,7 +1495,7 @@ export function App() {
                   : []),
                 {
                   key: 'sample',
-                  label: 'Sample',
+                  label: '模板',
                   children: fileSampleMeta ? (
                     <FileSamplePanel variant={fileSampleMeta.variant} fileLabel={fileSampleMeta.fileLabel} />
                   ) : (
